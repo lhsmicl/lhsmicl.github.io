@@ -26,7 +26,8 @@
    IDEA the claymation study from the banner: the visitor walks into the room, then works the machines on the desk
    PICTURE full-screen clay scene with a cursor light; then an arcade of clay arches whose uncertain bricks swell under a slider
    COLOUR black ground that is itself smooth leather (each section a sheet lit from the top left, a soft shadow between sections instead of a cut), smooth black leather for every panel (its colour and soft sheen, no grain) (no grey), dark navy leather (same sheen) for buttons and tags, thin cobalt lines, white and pale grey ink (no pale blues)
-   SHAPE square corners everywhere, gothic; only the arches and the rollers curve
+   SHAPE square corners everywhere, gothic; only the arches and the wheels curve
+   MOTION the Journey is a real conveyor: cards stand on pegs on a treaded belt that scrolls, and the wheels under it turn by exactly the distance the belt travels
    TYPE Grenze Gotisch for the name and section titles, Manrope for everything else, Caveat chalk on the board
    LAYOUT laptop: hero scene, portrait beside bio, cards, a sideways conveyor belt, chalkboard; phone: the same, stacked */
 :root{color-scheme:dark;--bg:#0c0b0d;--bg2:#15171d;--ink:#e8e9ee;--soft:#a3a8b4;--rule:#1d1e23;--hide:linear-gradient(115deg,transparent 22%,rgba(240,240,245,.035) 36%,rgba(240,240,245,.075) 45%,rgba(240,240,245,.035) 55%,transparent 70%),radial-gradient(150% 100% at 20% -30%,rgba(240,240,245,.12),transparent 60%),linear-gradient(175deg,#1e1d20,#121114 55%,#0b0a0c);--hide-shadow:inset 0 -24px 32px -14px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.35);--cream:radial-gradient(150% 100% at 20% -30%,rgba(255,255,255,.65),transparent 60%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.28) 45%,transparent 66%),linear-gradient(175deg,#f4f0e8,#e4dfd5 60%,#d8d2c6);--hide-small:radial-gradient(150% 120% at 22% -30%,rgba(240,240,245,.2),transparent 60%),linear-gradient(115deg,transparent 28%,rgba(240,240,245,.05) 40%,rgba(240,240,245,.1) 47%,rgba(240,240,245,.04) 55%,transparent 68%),linear-gradient(175deg,#252428,#121114 55%,#070607);--blue:#1c3270;--edge:#3a5bbd;--clay:radial-gradient(150% 120% at 22% -30%,rgba(225,232,255,.26),transparent 60%),linear-gradient(115deg,transparent 28%,rgba(225,232,255,.07) 40%,rgba(225,232,255,.14) 47%,rgba(225,232,255,.06) 55%,transparent 68%),linear-gradient(175deg,#2c4a98,#1a3069 55%,#0f1e47);--clay-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 16px -8px rgba(0,0,0,.45);--carve:1px 1px 0 #2a4590,2px 2px 0 #213a7c,3px 3px 0 #1a2f68,4px 4px 0 #13244f,7px 9px 14px rgba(0,0,0,.6);
@@ -123,15 +124,24 @@ details{margin-top:10px;font-size:15px}
 summary{cursor:pointer;color:var(--ink);min-height:32px;font-weight:600}
 summary::marker{color:var(--edge)}
 .beltwrap{margin-top:8px}
-.belt{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 26px;margin:0 -16px;scroll-padding-inline:16px;scrollbar-width:thin;scrollbar-color:#2a4590 #0b0b0d}
+.belt{position:relative;z-index:1;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 0;margin:0 -16px;scroll-padding-inline:16px;scrollbar-width:none}
+.belt::-webkit-scrollbar{display:none}
+.track{position:relative;display:flex;gap:18px;width:max-content;padding-bottom:44px}
+/* the belt surface scrolls with the cards; its treads show the motion */
+.strap{position:absolute;left:-16px;right:-16px;bottom:0;height:26px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#201f23 0 20px,#0c0b0e 20px 24px);box-shadow:0 2px 5px rgba(0,0,0,.7)}
+/* two pegs bolt each card to the belt */
+.peg{position:absolute;left:22%;width:56%;bottom:-18px;height:20px;pointer-events:none}
+.peg::before,.peg::after{content:"";position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(180deg,#2c2d34,#15161b 70%,#07070a calc(100% - 5px),#1b1c22 calc(100% - 5px));box-shadow:inset 1px 0 0 rgba(255,255,255,.12),2px 0 4px rgba(0,0,0,.6)}
+.peg::before{left:0}.peg::after{right:0}
 .station{flex:0 0 min(78vw,300px);scroll-snap-align:start;padding:20px 22px;--spill:12px;--fade:30px}
 .station time{display:block;font-weight:800;color:#d6d9e1;font-size:15px;margin-bottom:6px}
 .station time::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 2px 1px;background:var(--edge);transform:rotate(45deg)}
 .station h3{font-size:19px}
 .station p{color:var(--soft);font-size:15px;margin:0}
-.rollers{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 10px;background:linear-gradient(180deg,rgba(240,240,245,.1),transparent 45%),linear-gradient(180deg,#1c1b1d,#0a0a0b 60%,#050505);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -3px 6px rgba(0,0,0,.6),0 2px 0 #1b1c21}
-.rollers i{width:22px;height:22px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle at 35% 35%,#3d4049,#0c0d10);transform:rotate(var(--r,0deg))}
-.rollers i::before{content:"";position:absolute;left:50%;top:3px;width:2px;height:16px;margin-left:-1px;background:var(--edge);opacity:.9}
+.rollers{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;margin-top:-10px;background:linear-gradient(180deg,#141317,#08080a);box-shadow:inset 0 10px 10px -6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.05)}
+.rollers i{width:26px;height:26px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle,#33353d 0 3px,#0e0f13 3.5px 6px,#2d2f37 6.5px 10px,#07070a 10.5px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1),0 3px 5px rgba(0,0,0,.7);transform:rotate(var(--r,0deg))}
+.rollers i::before,.rollers i::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:18px;margin:-9px 0 0 -1px;background:var(--edge);opacity:.85}
+.rollers i::after{transform:rotate(90deg)}
 .bctl{display:flex;gap:12px;margin-top:18px}
 .board{font-family:Caveat,"Comic Sans MS",cursive;background:var(--grain),radial-gradient(120% 100% at 30% 20%,#232c33,#151a1e);border:12px solid #3a3024;padding:clamp(22px,4vw,44px);box-shadow:inset 0 0 60px rgba(0,0,0,.5),12px 16px 36px rgba(0,0,0,.55);color:#eef1f4;max-width:760px}
 .board h3{font-family:inherit;font-size:clamp(34px,5vw,52px);font-weight:600;margin:0 0 8px;color:#fff}
@@ -250,15 +260,18 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 <p class="lead">From Tehran to Saint-Étienne, station by station. Scroll the belt sideways.</p>
 <div class="beltwrap rv">
 <div class="belt" id="belt" tabindex="0" aria-label="Timeline, scroll sideways">
-<article class="card station"><time>2020 – 2024</time><span class="tag dim">Education</span><h3>BSc, industrial engineering</h3><p>University of Tehran</p></article>
-<article class="card station"><time>2022 – 2023</time><span class="tag dim">Teaching</span><h3>Teaching assistant, economics</h3><p>School of Industrial Engineering, University of Tehran: models of producer and consumer behaviour, cost optimisation.</p></article>
-<article class="card station"><time>2023 – 2025</time><span class="tag dim">Industry</span><h3>Business, CRM and data analyst</h3><p>Okala, Tehran. SQL and Python pipelines, A/B tests, cohort retention, segmentation, Metabase dashboards.</p></article>
-<article class="card station"><time>2024 – 2026</time><span class="tag dim">Education</span><h3>MSc, industrial engineering</h3><p>University of Tehran</p></article>
-<article class="card station"><time>2025 – 2026</time><span class="tag dim">Education</span><h3>Master 2, industrial engineering</h3><p>Arts et Métiers (ENSAM), France</p></article>
-<article class="card station"><time>Mar – Aug 2026</time><span class="tag">Research</span><h3>Research assistant, LAMSADE</h3><p>Université Paris Dauphine – PSL, with LS2N and MIS (UPJV). Two exact solvers for SALBP-S in C++.</p></article>
-<article class="card station"><time>2026</time><span class="tag">Poster</span><h3>Digital twin for a sustainable reconfigurable manufacturing system</h3><p>Thesis project poster, RéCLasSIF doctoral programme.</p></article>
-<article class="card station"><time>Oct 2026 –</time><span class="tag">PhD</span><h3>Doctoral researcher</h3><p>Mines Saint-Étienne (host) and Arts et Métiers (contract); LIMOS and LISPEN laboratories.</p></article>
-<article class="card station"><time>Nov 2026</time><span class="tag">Talk</span><h3>8th IMS² Winter School, Lille</h3><p>Talk and contribution: Modelling and Simulation for the Connected Industry of the Future, Arts et Métiers.</p></article>
+<div class="track">
+<article class="card station"><time>2020 – 2024</time><span class="tag dim">Education</span><h3>BSc, industrial engineering</h3><p>University of Tehran</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>2022 – 2023</time><span class="tag dim">Teaching</span><h3>Teaching assistant, economics</h3><p>School of Industrial Engineering, University of Tehran: models of producer and consumer behaviour, cost optimisation.</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>2023 – 2025</time><span class="tag dim">Industry</span><h3>Business, CRM and data analyst</h3><p>Okala, Tehran. SQL and Python pipelines, A/B tests, cohort retention, segmentation, Metabase dashboards.</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>2024 – 2026</time><span class="tag dim">Education</span><h3>MSc, industrial engineering</h3><p>University of Tehran</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>2025 – 2026</time><span class="tag dim">Education</span><h3>Master 2, industrial engineering</h3><p>Arts et Métiers (ENSAM), France</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>Mar – Aug 2026</time><span class="tag">Research</span><h3>Research assistant, LAMSADE</h3><p>Université Paris Dauphine – PSL, with LS2N and MIS (UPJV). Two exact solvers for SALBP-S in C++.</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>2026</time><span class="tag">Poster</span><h3>Digital twin for a sustainable reconfigurable manufacturing system</h3><p>Thesis project poster, RéCLasSIF doctoral programme.</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>Oct 2026 –</time><span class="tag">PhD</span><h3>Doctoral researcher</h3><p>Mines Saint-Étienne (host) and Arts et Métiers (contract); LIMOS and LISPEN laboratories.</p><i class="peg" aria-hidden="true"></i></article>
+<article class="card station"><time>Nov 2026</time><span class="tag">Talk</span><h3>8th IMS² Winter School, Lille</h3><p>Talk and contribution: Modelling and Simulation for the Connected Industry of the Future, Arts et Métiers.</p><i class="peg" aria-hidden="true"></i></article>
+<div class="strap" aria-hidden="true"></div>
+</div>
 </div>
 <div class="rollers" id="rollers" aria-hidden="true"></div>
 <div class="bctl"><button class="btn ghost" id="bp" type="button">Previous</button><button class="btn ghost" id="bn" type="button">Next</button></div>
@@ -357,9 +370,11 @@ else{const t0=performance.now();const tick=now=>{if(manual)return;const p=((now-
 const lineRo=new ResizeObserver(draw);lineRo.observe(box);
 // conveyor belt
 const belt=document.getElementById('belt'),rollers=document.getElementById('rollers');
-const fill=()=>{const n=Math.max(6,Math.floor(rollers.clientWidth/54));rollers.innerHTML='<i></i>'.repeat(n);};
+const fill=()=>{const n=Math.max(6,Math.floor(rollers.clientWidth/56));rollers.innerHTML='<i></i>'.repeat(n);turn();};
 const rollRo=new ResizeObserver(fill);rollRo.observe(rollers);
-belt.addEventListener('scroll',()=>{rollers.style.setProperty('--r',belt.scrollLeft*.9+'deg');},{passive:true});
+// a wheel touching the belt turns by (distance / radius): scrolling moves the belt left, so the wheels turn anticlockwise
+function turn(){const w=rollers.firstElementChild,r=w?w.offsetWidth/2:13;rollers.style.setProperty('--r',(-belt.scrollLeft/r*180/Math.PI)+'deg');}
+belt.addEventListener('scroll',turn,{passive:true});
 const step=()=>{const s=belt.querySelector('.station');return s?s.getBoundingClientRect().width+18:320;};
 document.getElementById('bp').addEventListener('click',()=>belt.scrollBy({left:-step(),behavior:still?'auto':'smooth'}));
 document.getElementById('bn').addEventListener('click',()=>belt.scrollBy({left:step(),behavior:still?'auto':'smooth'}));
