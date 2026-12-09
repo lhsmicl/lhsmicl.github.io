@@ -27,7 +27,7 @@
    PICTURE full-screen clay scene with a cursor light; then an arcade of clay arches whose uncertain bricks swell under a slider
    COLOUR black ground that is itself smooth leather (each section a sheet lit from the top left, a soft shadow between sections instead of a cut), smooth black leather for every panel (its colour and soft sheen, no grain) (no grey), dark navy leather (same sheen) for buttons and tags, thin cobalt lines, white and pale grey ink (no pale blues)
    SHAPE square corners everywhere, gothic; only the arches and the wheels curve
-   MOTION the Journey is a real conveyor: cards stand on pegs on a treaded belt that scrolls, and the wheels under it turn by exactly the distance the belt travels
+   MOTION the Journey is a real conveyor: cards stand on pegs on a treaded belt that scrolls, and the wheels under it turn by exactly the distance the belt travels; a slider under it (and a mouse grab on the belt or wheels) moves it, and on release it coasts to the nearest card
    TYPE Grenze Gotisch for the name and section titles, Manrope for everything else, Caveat chalk on the board
    LAYOUT laptop: hero scene, portrait beside bio, cards, a sideways conveyor belt, chalkboard; phone: the same, stacked */
 :root{color-scheme:dark;--bg:#0c0b0d;--bg2:#15171d;--ink:#e8e9ee;--soft:#a3a8b4;--rule:#1d1e23;--hide:linear-gradient(115deg,transparent 22%,rgba(240,240,245,.035) 36%,rgba(240,240,245,.075) 45%,rgba(240,240,245,.035) 55%,transparent 70%),radial-gradient(150% 100% at 20% -30%,rgba(240,240,245,.12),transparent 60%),linear-gradient(175deg,#1e1d20,#121114 55%,#0b0a0c);--hide-shadow:inset 0 -24px 32px -14px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.35);--cream:radial-gradient(150% 100% at 20% -30%,rgba(255,255,255,.65),transparent 60%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.28) 45%,transparent 66%),linear-gradient(175deg,#f4f0e8,#e4dfd5 60%,#d8d2c6);--hide-small:radial-gradient(150% 120% at 22% -30%,rgba(240,240,245,.2),transparent 60%),linear-gradient(115deg,transparent 28%,rgba(240,240,245,.05) 40%,rgba(240,240,245,.1) 47%,rgba(240,240,245,.04) 55%,transparent 68%),linear-gradient(175deg,#252428,#121114 55%,#070607);--blue:#1c3270;--edge:#3a5bbd;--clay:radial-gradient(150% 120% at 22% -30%,rgba(225,232,255,.26),transparent 60%),linear-gradient(115deg,transparent 28%,rgba(225,232,255,.07) 40%,rgba(225,232,255,.14) 47%,rgba(225,232,255,.06) 55%,transparent 68%),linear-gradient(175deg,#2c4a98,#1a3069 55%,#0f1e47);--clay-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 16px -8px rgba(0,0,0,.45);--carve:1px 1px 0 #2a4590,2px 2px 0 #213a7c,3px 3px 0 #1a2f68,4px 4px 0 #13244f,7px 9px 14px rgba(0,0,0,.6);
@@ -126,6 +126,8 @@ summary::marker{color:var(--edge)}
 .beltwrap{margin-top:8px}
 .belt{position:relative;z-index:1;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 0;margin:0 -16px;scroll-padding-inline:16px;scrollbar-width:none}
 .belt::-webkit-scrollbar{display:none}
+@media(hover:hover) and (pointer:fine){.belt,.rollers{cursor:grab}}
+.grabbing{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
 .track{position:relative;display:flex;gap:18px;width:max-content;padding-bottom:44px}
 /* the belt surface scrolls with the cards; its treads show the motion */
 .strap{position:absolute;left:-16px;right:-16px;bottom:0;height:26px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#201f23 0 20px,#0c0b0e 20px 24px);box-shadow:0 2px 5px rgba(0,0,0,.7)}
@@ -142,7 +144,10 @@ summary::marker{color:var(--edge)}
 .rollers i{width:26px;height:26px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle,#33353d 0 3px,#0e0f13 3.5px 6px,#2d2f37 6.5px 10px,#07070a 10.5px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1),0 3px 5px rgba(0,0,0,.7);transform:rotate(var(--r,0deg))}
 .rollers i::before,.rollers i::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:18px;margin:-9px 0 0 -1px;background:var(--edge);opacity:.85}
 .rollers i::after{transform:rotate(90deg)}
-.bctl{display:flex;gap:12px;margin-top:18px}
+/* a lever under the belt: Previous, slider, Next */
+.bctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 22px;align-items:center;margin-top:18px}
+.bctl .btn{justify-content:center}
+@media(max-width:600px){.bctl{grid-template-columns:1fr 1fr}.bctl input{grid-column:1/-1;order:-1}}
 .board{font-family:Caveat,"Comic Sans MS",cursive;background:var(--grain),radial-gradient(120% 100% at 30% 20%,#232c33,#151a1e);border:12px solid #3a3024;padding:clamp(22px,4vw,44px);box-shadow:inset 0 0 60px rgba(0,0,0,.5),12px 16px 36px rgba(0,0,0,.55);color:#eef1f4;max-width:760px}
 .board h3{font-family:inherit;font-size:clamp(34px,5vw,52px);font-weight:600;margin:0 0 8px;color:#fff}
 .board .mail{font-size:clamp(24px,3.6vw,38px);word-break:break-all;line-height:1.25}
@@ -257,7 +262,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 
 <section class="sec" id="journey"><div class="wrap">
 <h2>Journey</h2>
-<p class="lead">From Tehran to Saint-Étienne, station by station. Scroll the belt sideways.</p>
+<p class="lead">From Tehran to Saint-Étienne, station by station. Drag the belt or use the slider.</p>
 <div class="beltwrap rv">
 <div class="belt" id="belt" tabindex="0" aria-label="Timeline, scroll sideways">
 <div class="track">
@@ -274,7 +279,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 </div>
 </div>
 <div class="rollers" id="rollers" aria-hidden="true"></div>
-<div class="bctl"><button class="btn ghost" id="bp" type="button">Previous</button><button class="btn ghost" id="bn" type="button">Next</button></div>
+<div class="bctl"><button class="btn ghost" id="bp" type="button">Previous</button><input type="range" id="bs" min="0" max="1000" step="1" value="0" aria-label="Move the belt"><button class="btn ghost" id="bn" type="button">Next</button></div>
 </div>
 </div></section>
 
@@ -369,16 +374,42 @@ if(still){sl.value=200;d=rho;draw();}
 else{const t0=performance.now();const tick=now=>{if(manual)return;const p=((now-t0)/7000)%1;const e=p<.15?0:p<.45?(p-.15)/.3:p<.75?1:p<.95?1-(p-.75)/.2:0;d=rho*(.5-.5*Math.cos(Math.PI*e));sl.value=Math.round(d/rho*200);draw();requestAnimationFrame(tick);};requestAnimationFrame(tick);}
 const lineRo=new ResizeObserver(draw);lineRo.observe(box);
 // conveyor belt
-const belt=document.getElementById('belt'),rollers=document.getElementById('rollers');
-const fill=()=>{const n=Math.max(6,Math.floor(rollers.clientWidth/56));rollers.innerHTML='<i></i>'.repeat(n);turn();};
-const rollRo=new ResizeObserver(fill);rollRo.observe(rollers);
+const belt=document.getElementById('belt'),rollers=document.getElementById('rollers'),bs=document.getElementById('bs');
+const stations=[...belt.querySelectorAll('.station')];
+const maxS=()=>Math.max(0,belt.scrollWidth-belt.clientWidth);
+let sliding=false,drag=null,raf=0,at=-1;
 // a wheel touching the belt turns by (distance / radius): scrolling moves the belt left, so the wheels turn anticlockwise
-function turn(){const w=rollers.firstElementChild,r=w?w.offsetWidth/2:13;rollers.style.setProperty('--r',(-belt.scrollLeft/r*180/Math.PI)+'deg');}
-belt.addEventListener('scroll',turn,{passive:true});
-const step=()=>{const s=belt.querySelector('.station');return s?s.getBoundingClientRect().width+18:320;};
+const turn=()=>{const w=rollers.firstElementChild,r=w?w.offsetWidth/2:13;rollers.style.setProperty('--r',(-belt.scrollLeft/r*180/Math.PI)+'deg');};
+// the station closest to a belt position, and where the belt stops for it
+const near=x=>{let t=0,i=0,bd=Infinity;stations.forEach((s,k)=>{const p=Math.min(s.offsetLeft,maxS()),dd=Math.abs(p-x);if(dd<bd){bd=dd;t=p;i=k;}});return [t,i];};
+// the slider follows the belt and says which station is in front
+const sync=()=>{turn();if(!sliding){const m=maxS(),f=m?Math.min(1,belt.scrollLeft/m):0;bs.value=Math.round(f*1000);bs.style.setProperty('--f',f);}const i=near(belt.scrollLeft)[1];if(i!==at){at=i;const s=stations[i];bs.setAttribute('aria-valuetext',s.querySelector('time').textContent+': '+s.querySelector('h3').textContent);}};
+belt.addEventListener('scroll',sync,{passive:true});
+const fill=()=>{const n=Math.max(6,Math.floor(rollers.clientWidth/56));rollers.innerHTML='<i></i>'.repeat(n);sync();};
+// while it is pushed by hand the belt runs free; let go and it coasts to the nearest station, where the snap holds it
+const free=()=>{cancelAnimationFrame(raf);belt.style.scrollSnapType='none';};
+const lock=()=>{cancelAnimationFrame(raf);belt.style.scrollSnapType='';};
+const glide=to=>{cancelAnimationFrame(raf);const from=belt.scrollLeft,d=to-from;if(still||Math.abs(d)<1){belt.scrollLeft=to;lock();return;}const T=Math.min(750,260+Math.abs(d)*.5),t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/T);belt.scrollLeft=from+d*(1-Math.pow(1-p,3));if(p<1)raf=requestAnimationFrame(f);else lock();};raf=requestAnimationFrame(f);};
+const settle=x=>glide(near(Math.max(0,Math.min(maxS(),x)))[0]);
+['touchstart','wheel'].forEach(t=>belt.addEventListener(t,()=>{if(!drag&&!sliding)lock();},{passive:true}));
+// the slider
+bs.addEventListener('input',()=>{if(!sliding){sliding=true;free();}const f=bs.value/1000;bs.style.setProperty('--f',f);belt.scrollLeft=f*maxS();});
+const endSlide=()=>{if(!sliding)return;sliding=false;settle(belt.scrollLeft);};
+['change','pointerup','pointercancel'].forEach(t=>bs.addEventListener(t,endSlide));
+const step=()=>{const s=stations[0];return s?s.getBoundingClientRect().width+18:320;};
+bs.addEventListener('keydown',e=>{const k=e.key;let to=null;if(k=='ArrowRight'||k=='ArrowUp'||k=='PageUp')to=belt.scrollLeft+step();else if(k=='ArrowLeft'||k=='ArrowDown'||k=='PageDown')to=belt.scrollLeft-step();else if(k=='Home')to=0;else if(k=='End')to=maxS();if(to===null)return;e.preventDefault();belt.scrollTo({left:to,behavior:still?'auto':'smooth'});});
+// grab the belt, or the wheels, with the mouse (fingers already scroll it)
+const grab=el=>{
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();free();drag={id:e.pointerId,x:e.clientX,s:belt.scrollLeft,lx:e.clientX,lt:e.timeStamp,v:0};el.setPointerCapture(e.pointerId);el.classList.add('grabbing');});
+  el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;belt.scrollLeft=drag.s-(e.clientX-drag.x);const dt=e.timeStamp-drag.lt;if(dt>0){drag.v=.7*(e.clientX-drag.lx)/dt+.3*drag.v;drag.lx=e.clientX;drag.lt=e.timeStamp;}});
+  const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const v=e.timeStamp-drag.lt>90?0:drag.v;drag=null;el.classList.remove('grabbing');settle(belt.scrollLeft-v*240);};
+  el.addEventListener('pointerup',drop);el.addEventListener('pointercancel',drop);
+};
+grab(belt);grab(rollers);
 document.getElementById('bp').addEventListener('click',()=>belt.scrollBy({left:-step(),behavior:still?'auto':'smooth'}));
 document.getElementById('bn').addEventListener('click',()=>belt.scrollBy({left:step(),behavior:still?'auto':'smooth'}));
 belt.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();belt.scrollBy({left:step(),behavior:'smooth'});}if(e.key=='ArrowLeft'){e.preventDefault();belt.scrollBy({left:-step(),behavior:'smooth'});}});
+const rollRo=new ResizeObserver(fill);rollRo.observe(rollers);
 // copy the address
 const cb=document.getElementById('copy');
 cb.addEventListener('click',()=>{const a=document.getElementById('mail').textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(a).then(()=>{cb.textContent='Copied';setTimeout(()=>{cb.textContent='Copy the address';},1600);}).catch(()=>{cb.textContent='Select it and copy';});else cb.textContent='Select it and copy';});
