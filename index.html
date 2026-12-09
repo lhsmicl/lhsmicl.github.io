@@ -25,7 +25,7 @@
 /* VOICE a night-time clay workshop, playful but exact
    IDEA the claymation study from the banner: the visitor walks into the room, then works the machines on the desk
    PICTURE full-screen clay scene with a cursor light; then an arcade of clay arches whose uncertain bricks swell under a slider
-   COLOUR black ground that is itself smooth leather (each section a sheet lit from the top left, a soft shadow between sections instead of a cut), text without boxes; smooth black leather (its colour and soft sheen, no grain) for the Journey panels and buttons (no grey), dark navy leather (same sheen) for buttons; tags are spaced capitals with a diamond, thin cobalt lines, a soft blue neon tube down each side of the page, white and pale grey ink (no pale blues)
+   COLOUR black ground that is itself smooth leather (each section a sheet lit from the top left, a soft shadow between sections instead of a cut), text without boxes; smooth black leather (its colour and soft sheen, no grain) for the Journey panels and buttons (no grey), dark navy leather (same sheen) for buttons; tags are spaced capitals with a diamond, thin cobalt lines, a faded blue neon tube down each side of the page, white and pale grey ink (no pale blues)
    SHAPE square corners everywhere, gothic; only the arches and the wheels curve
    MOTION the Journey is a real conveyor: real boxes (black leather panel, gunmetal frame with screws, sides that show in perspective off-centre, a glint that stays under a fixed lamp) stand on pegs on a treaded belt that scrolls, and the wheels under it turn by exactly the distance the belt travels; a slider under it (and a mouse grab on the belt or wheels) moves it, and on release it coasts to the nearest card
    TYPE Grenze Gotisch for the name and section titles, Manrope for everything else, Caveat chalk on the board (textured like chalk, on a framed slate with a chalk tray)
@@ -35,10 +35,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-/* a soft blue neon tube runs down each side of the page and lights its edges */
-body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:3px;z-index:10;pointer-events:none;background:linear-gradient(90deg,#4d74f0,#cdd9ff 45% 55%,#4d74f0);box-shadow:0 0 3px 1px rgba(80,124,255,.75),0 0 14px 4px rgba(61,107,255,.42),0 0 56px 16px rgba(61,107,255,.16)}
-body::before{left:0}body::after{right:0}
-@media(max-width:600px){body::before,body::after{width:2px;box-shadow:0 0 3px 1px rgba(80,124,255,.6),0 0 10px 2px rgba(61,107,255,.3),0 0 26px 6px rgba(61,107,255,.12)}}
+/* a faded blue neon tube runs down each side of the page: a dim line at the edge, a soft glow fading inward, and both fade out toward the top and bottom */
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;left:0;width:110px;z-index:10;pointer-events:none;background:linear-gradient(90deg,rgba(150,178,255,.42) 0,rgba(150,178,255,.42) 1px,rgba(78,116,240,.34) 1px,rgba(78,116,240,.34) 3px,rgba(61,107,255,.16) 3px,rgba(61,107,255,.09) 12px,rgba(61,107,255,.04) 36px,rgba(61,107,255,0) 110px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)}
+body::after{left:auto;right:0;transform:scaleX(-1)}
+@media(max-width:600px){body::before,body::after{width:48px;background:linear-gradient(90deg,rgba(150,178,255,.36) 0,rgba(150,178,255,.36) 1px,rgba(78,116,240,.28) 1px,rgba(78,116,240,.28) 2px,rgba(61,107,255,.12) 2px,rgba(61,107,255,.05) 10px,rgba(61,107,255,0) 48px)}}
 a{color:var(--ink);text-decoration-color:var(--edge);text-underline-offset:3px}
 a:hover{color:#fff}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.belt:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
