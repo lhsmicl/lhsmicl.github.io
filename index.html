@@ -184,7 +184,6 @@ summary::marker{color:var(--edge)}
  box-shadow:inset 9px 11px 20px rgba(0,0,0,.72),inset 0 0 0 1px rgba(0,0,0,.55),
  0 1px 0 rgba(255,228,196,.24),1px 0 0 rgba(255,228,196,.12),0 -1px 0 rgba(0,0,0,.65),-1px 0 0 rgba(0,0,0,.55)}
 .slate>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.slate>svg.doodle{inset:auto clamp(18px,4.6vw,58px) clamp(24px,4.2vw,46px) auto;width:clamp(118px,15vw,156px);height:auto;opacity:.66}
 .slate h3{display:inline-block;position:relative;font-family:inherit;font-size:clamp(38px,5.6vw,58px);font-weight:600;line-height:1.05;margin:0 0 18px;color:#f4f3ee;transform:rotate(-1.6deg);transform-origin:0 60%}
 .slate h3::after{content:"";position:absolute;left:-6px;right:-16px;bottom:-12px;height:16px;background:var(--uline) 0 0/100% 100% no-repeat}
 .slate .mail{font-size:clamp(26px,3.9vw,42px);word-break:break-all;line-height:1.2;color:#f4f3ee;transform:rotate(-.5deg);transform-origin:0 50%}
@@ -225,7 +224,6 @@ summary::marker{color:var(--edge)}
  var(--wood-h) 40% 0/auto 48px,#2a1b10;
  box-shadow:inset 1px 0 0 rgba(255,230,200,.18),inset -1px 0 0 rgba(0,0,0,.6),7px 3px 8px -1px rgba(0,0,0,.65)}
 .eraser::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:0 0 1px 1px;background:radial-gradient(80% 120% at 40% 100%,rgba(240,240,234,.6),transparent 70%),var(--dust) 0 0/96px 96px,linear-gradient(180deg,#4d4f54,#3b3d41 50%,#2c2e31);box-shadow:inset 0 1px 0 rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.08)}
-@media(max-width:760px){.slate .doodle{display:none}}
 @media(max-width:600px){.cb{--fw:14px}.slate{min-height:0}.slate p{font-size:23px}.slate a{font-size:26px}.chalk{left:8%;width:58px}.chalk.stub{left:28%}.chalk.blue{left:44%;width:44px}.eraser{right:6%;width:90px;height:30px}.eraser::after{height:10px}}
 footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;background:#080708}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -364,7 +362,6 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 <defs>
 <filter id="rub" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".008 .16" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="6"/></filter>
 <filter id="ghost" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="1.3"/></filter>
-<filter id="chalkline" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="t" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs>
 <g filter="url(#rub)" fill="none" stroke="#e8e7e0" stroke-linecap="round">
 <path d="M30 90C200 40 420 50 600 100" stroke-width="70" opacity=".05"/>
@@ -376,17 +373,6 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 <text x="430" y="64" font-size="30" opacity=".08" transform="rotate(-3 430 64)">SALBP-S, C = 42</text>
 <text x="520" y="172" font-size="28" opacity=".07">&#x3C1;(S) &#x2265; &#x3B4; ?</text>
 <text x="470" y="262" font-size="28" opacity=".07" transform="rotate(1.5 470 262)">min &#x3A3; t &#x2264; C</text>
-</g>
-</svg>
-<svg class="doodle" viewBox="676 100 186 240" aria-hidden="true">
-<g filter="url(#chalkline)" fill="none" stroke="#efeee8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M705 330V210A110 110 0 0 1 760 114.7A110 110 0 0 1 815 210V330"/>
-<path d="M721 330V210A94 94 0 0 1 760 133.8A94 94 0 0 1 799 210V330"/>
-<path d="M708.8 181.5L724.2 185.7M719.7 155L733.6 163M737.2 132.2L748.5 143.5M760 114.7V133.8M782.8 132.2L771.5 143.5M800.3 155L786.4 163M811.3 181.5L795.8 185.7"/>
-<path d="M684 331C730 329 790 332 840 330" stroke-width="3.4"/>
-<path d="M705 262H721M799 262H815M705 296H721M799 296H815" stroke-width="2.4"/>
-<path d="M838 238H821M827 232L821 238L827 244" stroke-width="2.6"/>
-<text x="840" y="246" font-family="Caveat, cursive" font-size="34" font-weight="600" fill="#efeee8" stroke="none">&#x3C1;</text>
 </g>
 </svg>
 <h3>Write to me</h3>
