@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hesamedin Iravani</title>
-<meta name="claude:search" content="A personal academic website for a doctoral researcher in industrial engineering, styled as a dark claymation workshop in black leather and deep blue. A full-screen clay scene of a study with glowing screens opens it; below are an about section with a candid portrait, an interactive assembly line of gothic arches whose bricks swell as a slider moves, research and publication notes set straight on the page without boxes, a conveyor-belt timeline that scrolls sideways, and a chalkboard with contact details. Also called a researcher homepage or academic portfolio.">
+<meta name="claude:search" content="A personal academic website for a doctoral researcher in industrial engineering, styled as a dark claymation workshop in black leather and deep blue. A full-screen clay scene of a study with glowing screens opens it; below are an about section with a candid portrait, an interactive side view of an assembly line, a running conveyor under eight stations whose stacked crates swell as a slider moves, research and publication notes set straight on the page without boxes, a conveyor-belt timeline that scrolls sideways, and a chalkboard with contact details. Also called a researcher homepage or academic portfolio.">
 <meta name="description" content="Hesamedin Iravani, doctoral researcher in industrial engineering at Mines Saint-Étienne and Arts et Métiers: assembly line balancing under uncertainty, reconfigurable manufacturing and digital twins.">
 <link rel="canonical" href="https://lhsmicl.github.io/">
 <meta property="og:type" content="website">
@@ -24,9 +24,9 @@
 <style>
 /* VOICE a night-time clay workshop, playful but exact
    IDEA the claymation study from the banner: the visitor walks into the room, then works the machines on the desk
-   PICTURE full-screen clay scene with a cursor light; then an arcade of clay arches whose uncertain bricks swell under a slider
+   PICTURE full-screen clay scene with a cursor light; then a side view of an assembly line, a running conveyor under eight station decks, whose uncertain crates swell under a slider until a stack hits the overhead beam
    COLOUR black ground that is itself smooth leather (each section a sheet lit from the top left, a soft shadow between sections instead of a cut), text without boxes; smooth black leather (its colour and soft sheen, no grain) for the Journey panels and buttons (no grey), dark navy leather (same sheen) for buttons; tags are spaced capitals with a diamond, thin cobalt lines, a faded blue neon tube down each side of the page, white and pale grey ink (no pale blues)
-   SHAPE square corners everywhere, gothic; only the arches and the wheels curve
+   SHAPE square corners everywhere, gothic; only the wheels curve
    MOTION the Journey is a real conveyor: real boxes (black leather panel, gunmetal frame with screws, sides that show in perspective off-centre, a glint that stays under a fixed lamp) stand on pegs on a treaded belt that scrolls, and the wheels under it turn by exactly the distance the belt travels; a slider under it (and a mouse grab on the belt or wheels) moves it, and on release it coasts to the nearest card
    TYPE Grenze Gotisch for the name and section titles, Manrope for everything else, Caveat chalk on the board (textured like chalk, on a framed slate with a chalk tray)
    LAYOUT laptop: hero scene, portrait beside bio, research notes, a sideways conveyor belt, chalkboard; phone: the same, stacked */
@@ -100,6 +100,10 @@ h2::after{content:"";display:block;width:64px;height:8px;margin-top:14px;backgro
 .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px 36px;align-items:start}
 .fig{position:relative;height:clamp(240px,27vw,330px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .run{animation:run var(--rt,1.2s) linear infinite}
+.fig .spin{transform-box:fill-box;transform-origin:center;animation:spin 3.3s linear infinite}
+@keyframes run{to{transform:translateX(var(--dx,16px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
 .ctl label{display:block;font-weight:600;margin-bottom:8px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--edge) calc(10px + (100% - 20px)*var(--f,0)),#050506 0);box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.07)}
@@ -245,7 +249,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.portrait{width:min(60vw,240px)}.lab{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero{min-height:min(88svh,640px)}.hb{object-position:80% 30%}.hshade{background:linear-gradient(180deg,rgba(12,11,13,.35),rgba(12,11,13,.1) 25%,rgba(12,11,13,.72) 48%,rgba(12,11,13,.96) 70%,#080708)}.hcopy{padding-top:90px}.sec{padding-top:48px;padding-bottom:48px}.belt{perspective:520px}.fig{height:220px}.cue{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue{animation:none}.js .rv{opacity:1;transform:none;transition:none}.fig .run,.fig .spin{animation:none}}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 <h1>Hesamedin Iravani</h1>
 <p class="place">Doctoral researcher in industrial engineering</p>
 <p class="lede">I work on assembly lines that have to stay balanced when things change: exact optimisation under uncertainty, and digital twins for reconfigurable factories.</p>
-<div class="cta"><a class="btn" href="#research">Try the line</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+<div class="cta"><a class="btn ghost" href="#contact">Get in touch</a></div>
 </div>
 <a class="cue" href="#about" aria-label="Scroll down">↓</a>
 </header>
@@ -318,13 +322,13 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;backgrou
 <div class="lab">
 <div>
 <h3>Try it: grow the uncertain tasks</h3>
-<div class="fig" id="line" role="img" aria-label="An arcade of eight pointed arches, one per workstation. Each niche holds a stack of clay bricks, the tasks, below the springing line of the arches, which is the cycle time. The blue bricks are uncertain tasks; the slider makes them swell together until the fullest niche reaches the line."></div>
+<div class="fig" id="line" role="img" aria-label="An assembly line seen from the side. A conveyor belt with turning rollers carries products under eight workstations, each a deck hung between two posts from an overhead beam. The crates stacked on a deck are that station's tasks; the beam is the cycle time. The blue crates are uncertain tasks; the slider makes them all swell together until the fullest stack reaches the beam."></div>
 </div>
 <div class="ctl">
 <label for="g">Growth of every uncertain task</label>
 <input type="range" id="g" min="0" max="250" value="0" step="1" aria-describedby="ro">
 <div class="ro" id="ro"></div>
-<div class="key"><span><i style="background:linear-gradient(#dcdee3,#a2a6ae)"></i>task</span><span><i style="background:linear-gradient(170deg,#3b5bb2,#2a4796 22%,#19306a 60%,#0f1f4a)"></i>uncertain task</span><span><i style="height:0;border-top:2px dashed #e8e9ee;border-radius:0"></i>cycle time, the springing line of the arches</span><span><i style="background:repeating-linear-gradient(45deg,#b23b3b 0 3px,#f0f0f0 3px 5px)"></i>beyond the cycle time</span></div>
+<div class="key"><span><i style="background:linear-gradient(#dcdee3,#a2a6ae)"></i>task</span><span><i style="background:linear-gradient(170deg,#3b5bb2,#2a4796 22%,#19306a 60%,#0f1f4a)"></i>uncertain task</span><span><i style="background:linear-gradient(#4a4c59,#17181e);border-bottom:2px solid #3a5bbd"></i>cycle time, the overhead beam</span><span><i style="background:repeating-linear-gradient(45deg,#b23b3b 0 3px,#f0f0f0 3px 5px)"></i>beyond the cycle time</span></div>
 </div>
 </div>
 </div>
@@ -428,34 +432,55 @@ const nu=s=>s.filter(isU).length;
 const rho=Math.min(...st.map(s=>nu(s)?(C-load(s))/nu(s):99));
 const crit=st.findIndex(s=>nu(s)&&Math.abs((C-load(s))/nu(s)-rho)<1e-9);
 const defs=`<defs>
-<linearGradient id="niche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090b"/><stop offset="1" stop-color="#17181d"/></linearGradient>
 <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdee3"/><stop offset="1" stop-color="#a2a6ae"/></linearGradient>
 <linearGradient id="ember" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#3b5bb2"/><stop offset=".22" stop-color="#2a4796"/><stop offset=".6" stop-color="#19306a"/><stop offset="1" stop-color="#0f1f4a"/></linearGradient>
+<linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d3e49"/><stop offset=".5" stop-color="#23242b"/><stop offset="1" stop-color="#141519"/></linearGradient>
+<linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5c6b"/><stop offset=".3" stop-color="#34353e"/><stop offset="1" stop-color="#1c1d23"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4c59"/><stop offset=".45" stop-color="#2a2b33"/><stop offset="1" stop-color="#17181e"/></linearGradient>
+<radialGradient id="wheel"><stop offset="0" stop-color="#3a3c45"/><stop offset=".55" stop-color="#1a1b20"/><stop offset="1" stop-color="#0b0c0f"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#3a64d8" stop-opacity=".45"/><stop offset="1" stop-color="#3a64d8" stop-opacity="0"/></radialGradient>
 <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#b23b3b" opacity=".8"/><rect width="3" height="8" fill="#f0f0f0" opacity=".45"/></pattern>
 </defs>`;
-const arch=(x0,w,r,ys,base)=>{const h=Math.sqrt(w*r-w*w/4);return `M${x0} ${base}V${ys}A${r} ${r} 0 0 1 ${x0+w/2} ${ys-h}A${r} ${r} 0 0 1 ${x0+w} ${ys}V${base}Z`;};
-let d=0;
+let d=0,scene='';
 const fmt=v=>(Math.round(v*10)/10).toString();
+const SPEED=13.33; // px per second: the belt's treads, the products on it and the rollers under it all move at this speed
+// a side view of the line: a conveyor belt with rollers runs under eight station decks that hang between posts from an overhead beam; the beam is the cycle time
 const draw=()=>{
   sl.style.setProperty('--f',sl.value/sl.max);
   const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
-  const wide=W>=520,pad=6,base=H-(wide?40:8),n=st.length,gap=Math.max(6,W*.022);
-  const cw=(W-2*pad-gap*(n-1))/n,r=cw*.8,m=Math.min(5,cw*.08);
-  const ow=cw+2*m,orr=r+m,oh=Math.sqrt(ow*orr-ow*ow/4),hh=Math.sqrt(cw*r-cw*cw/4);
-  const ys=8+oh,k=(base-ys)/C,full=d>=rho-1e-6,label=cw>=76;
-  let o=defs+`<rect x="0" y="${base}" width="${W}" height="5" fill="#222328"/>`;
+  const wide=W>=520,pad=6,n=st.length,gap=Math.max(6,W*.022),cw=(W-2*pad-gap*(n-1))/n,label=cw>=76;
+  const by=wide?22:8,bh=wide?12:10,ys=by+bh;
+  const yd=H-(wide?96:56),dt=6;
+  const base=yd+dt+14,sh=14,rr=7,rc=base+sh+2+rr;
+  const k=(yd-ys)/C,full=d>=rho-1e-6,pw=Math.min(6,gap*.6);
+  const key=W+'x'+H;
+  if(key!==scene){
+    scene=key;
+    let g=defs;
+    const posts=[pad/2];for(let i=1;i<n;i++)posts.push(pad+i*(cw+gap)-gap/2);posts.push(W-pad/2);
+    posts.forEach(px=>{g+=`<rect x="${px-pw/2}" y="${ys}" width="${pw}" height="${base+sh-ys}" fill="url(#post)"/>`;});
+    for(let i=0;i<n;i++){const x=pad+i*(cw+gap);g+=`<rect x="${x-2}" y="${yd}" width="${cw+4}" height="${dt}" fill="url(#deck)"/>`;}
+    g+=`<clipPath id="bc"><rect x="0" y="${base-12}" width="${W}" height="${sh+12}"/></clipPath>`;
+    g+=`<rect x="0" y="${base}" width="${W}" height="${sh}" fill="#121216"/>`;
+    let tr='';for(let x=-16;x<W+16;x+=16)tr+=`<rect x="${x}" y="${base}" width="6" height="${sh}" fill="#26272d"/>`;
+    const P=cw+gap;let pr='';for(let j=-1;j<=n;j++){const px=pad+j*P+cw/2-6;pr+=`<rect x="${px-2}" y="${base-10}" width="16" height="10" fill="url(#bone)"/><rect x="${px-1.5}" y="${base-9.5}" width="15" height="9" fill="none" stroke="#000" stroke-opacity=".35"/><rect x="${px}" y="${base-8.5}" width="12" height="2" fill="#fff" opacity=".4"/>`;}
+    g+=`<g clip-path="url(#bc)"><g class="run">${tr}</g><g class="run" style="--dx:${P}px;--rt:${(P/SPEED).toFixed(2)}s">${pr}</g></g>`;
+    g+=`<rect x="0" y="${base}" width="${W}" height="1.5" fill="#ffffff" opacity=".14"/>`;
+    const m=Math.floor(W/26),off=(W-(m-1)*26)/2;
+    for(let i=0;i<m;i++){const cx=off+i*26;g+=`<g class="spin"><circle cx="${cx}" cy="${rc}" r="${rr}" fill="url(#wheel)" stroke="#000" stroke-opacity=".6"/><path d="M${cx-rr+1.5} ${rc}H${cx+rr-1.5}M${cx} ${rc-rr+1.5}V${rc+rr-1.5}" stroke="#3a5bbd" stroke-width="1.5"/></g>`;}
+    g+=`<rect x="0" y="${by}" width="${W}" height="${bh}" fill="url(#beam)"/><rect x="0" y="${by}" width="${W}" height="1" fill="#fff" opacity=".18"/><line x1="0" x2="${W}" y1="${ys}" y2="${ys}" stroke="#3a5bbd" stroke-width="1.5"/>`;
+    if(label)g+=`<text x="${W-pad}" y="${by-6}" text-anchor="end" fill="#e8e9ee" font-size="14" font-family="Manrope,sans-serif">cycle time</text>`;
+    g+=`<g id="crates"></g>`;
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  }
+  let o='';
   st.forEach((s,i)=>{
     const x=pad+i*(cw+gap),xm=x+cw/2,hot=full&&i==crit;
-    if(hot)o+=`<ellipse cx="${xm}" cy="${(ys+base)/2}" rx="${cw*.8}" ry="${(base-ys)*.75}" fill="url(#glow)"/>`;
-    o+=`<path d="${arch(x-m,ow,orr,ys,base)}" fill="none" stroke="#3a5bbd" stroke-opacity="${hot?1:.75}" stroke-width="${hot?2.2:1.4}"/>`;
-    o+=`<path d="${arch(x,cw,r,ys,base)}" fill="url(#niche)"/>`;
-    const q=Math.min(cw*.09,hh*.13);
-    if(q>=3&&!(label&&i==n-1)){const cy=ys-hh*.42,e=q*.85;o+=`<g fill="#101a36" stroke="#3a5bbd" stroke-opacity=".8" stroke-width="1">${[[e,0],[-e,0],[0,e],[0,-e]].map(([a,b])=>`<circle cx="${xm+a}" cy="${cy+b}" r="${q}"/>`).join('')}</g>`;}
-    let y=base;
+    if(hot)o+=`<ellipse cx="${xm}" cy="${(ys+yd)/2}" rx="${cw*.8}" ry="${(yd-ys)*.75}" fill="url(#glow)"/>`;
+    let y=yd;
     s.forEach(t=>{
       const u=isU(t),h=(val(t)+(u?d:0))*k-3,bx=x+3,bw=cw-6;
-      o+=`<rect x="${bx}" y="${y-h}" width="${bw}" height="${h}" fill="url(#${u?'ember':'bone'})"/>`;
+      o+=`<rect x="${bx}" y="${y-h}" width="${bw}" height="${h}" fill="url(#${u?'ember':'bone'})"/><rect x="${bx+.5}" y="${y-h+.5}" width="${bw-1}" height="${h-1}" fill="none" stroke="#000" stroke-opacity=".3"/>`;
       if(h>8)o+=`<rect x="${bx+3}" y="${y-h+2}" width="${bw-6}" height="${Math.min(4,h/4)}" fill="#ffffff" opacity="${u?.25:.4}"/>`;
       y-=h+3;
     });
@@ -463,9 +488,7 @@ const draw=()=>{
     if(top<ys-.5)o+=`<rect x="${x+3}" y="${top}" width="${cw-6}" height="${ys-top}" fill="url(#hatch)"/>`;
     if(wide){const L=load(s)+nu(s)*d;o+=`<text x="${xm}" y="${H-22}" text-anchor="middle" fill="#a3a8b4" font-size="14" font-family="Manrope,sans-serif">S${i+1}</text><text x="${xm}" y="${H-5}" text-anchor="middle" fill="${L>C+1e-6?'#e07a7a':'#e8e9ee'}" font-size="14" font-weight="600" font-family="Manrope,sans-serif">${fmt(L)} / ${C}</text>`;}
   });
-  o+=`<line x1="0" x2="${W}" y1="${ys}" y2="${ys}" stroke="#e8e9ee" stroke-opacity=".8" stroke-width="1.3" stroke-dasharray="7 5"/>`;
-  if(label){const xm=pad+(n-1)*(cw+gap)+cw/2;o+=`<text x="${xm}" y="${ys-10}" text-anchor="middle" fill="#e8e9ee" font-size="14" font-family="Manrope,sans-serif">cycle time</text>`;}
-  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${o}</svg>`;
+  document.getElementById('crates').innerHTML=o;
   const over=Math.max(...st.map(s=>load(s)+nu(s)*d-C));
   if(d<rho-.05)ro.innerHTML=`Every uncertain task has grown by <b>${fmt(d)}</b> time units. The tightest station, S${crit+1}, still has <b>${fmt(rho-d)}</b> to spare.`;
   else if(d<=rho+.05)ro.innerHTML=`This is the stability radius: <b>ρ = ${fmt(rho)}</b>. Station S${crit+1} is exactly full. No larger common growth is safe.`;
